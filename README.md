@@ -18,3 +18,19 @@ Proyecto académico de SENATI para la HT-04. Reúne prácticas de visión por co
 | results/ | Métricas, gráficos y evidencias de las ejecuciones. |
 
 Cada carpeta incluye un archivo .gitkeep para que Git pueda conservarla.
+
+## Muestras y resultados de HO-08
+
+La muestra se conserva en `data/samples/` sin cambios respecto a OpenCV 4.11.0.
+
+- `fruits.jpg` se usa en T03–T05. [Fotografía en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/fruits.jpg)
+
+La etiqueta 4.11.0 publica la licencia Apache 2.0 en la raíz del repositorio. En `samples/data/` no se encontró un archivo de licencia o aviso específico para esta imagen. La copia local conserva el [texto de licencia de la etiqueta 4.11.0](data/samples/LICENSE.opencv). [Licencia en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/LICENSE)
+
+Abre el [notebook de HO-08](notebooks/HO08_T03_lectura_imagenes.ipynb) y ejecuta las celdas en orden. Si la muestra no está en el directorio de trabajo, el notebook la descarga desde esa misma etiqueta, también en Colab.
+
+Resultados de la ejecución local con OpenCV 4.11.0. Las dimensiones se expresan como alto × ancho.
+
+| Tarea | Resultado | Evidencia |
+| --- | --- | --- |
+| T03 | 480 × 512, 3 canales BGR, `uint8`. Píxeles BGR en `[0, 0]` (13, 62, 130), `[240, 256]` (43, 84, 129) y `[479, 511]` (17, 40, 55). | [Lectura](results/ho08_t03_lectura.png) |
