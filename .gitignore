@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Variables de entorno
+.env
+.env.*
+
+# Datos locales
+/data/*
+!/data/.gitkeep
+
+# Arduino
+build/
+*.elf
+*.hex
+
+# Archivos temporales
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
