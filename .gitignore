@@ -30,3 +30,6 @@ build/
 *.log
 Thumbs.db
 .DS_Store
+
+# Fotos y capturas personales de HO-08
+/results/ho08_t08_local/
