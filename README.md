@@ -21,13 +21,14 @@ Cada carpeta incluye un archivo .gitkeep para que Git pueda conservarla.
 
 ## Muestras y resultados de HO-08
 
-La muestra se conserva en `data/samples/` sin cambios respecto a OpenCV 4.11.0.
+Las dos muestras se conservan en `data/samples/` sin cambios respecto a OpenCV 4.11.0.
 
 - `fruits.jpg` se usa en T03–T05. [Fotografía en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/fruits.jpg)
+- `smarties.png` se usa en T06. [Imagen en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/smarties.png)
 
-La etiqueta 4.11.0 publica la licencia Apache 2.0 en la raíz del repositorio. En `samples/data/` no se encontró un archivo de licencia o aviso específico para esta imagen. La copia local conserva el [texto de licencia de la etiqueta 4.11.0](data/samples/LICENSE.opencv). [Licencia en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/LICENSE)
+La etiqueta 4.11.0 publica la licencia Apache 2.0 en la raíz del repositorio. En `samples/data/` no se encontró un archivo de licencia o aviso específico para estas dos imágenes. La copia local conserva el [texto de licencia de la etiqueta 4.11.0](data/samples/LICENSE.opencv). [Licencia en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/LICENSE)
 
-Abre el [notebook de HO-08](notebooks/HO08_T03_lectura_imagenes.ipynb) y ejecuta las celdas en orden. Si la muestra no está en el directorio de trabajo, el notebook la descarga desde esa misma etiqueta, también en Colab.
+Abre el [notebook de HO-08](notebooks/HO08_T03_lectura_imagenes.ipynb) y ejecuta las celdas en orden. Si las muestras no están en el directorio de trabajo, el notebook las descarga desde esa misma etiqueta, también en Colab.
 
 Resultados de la ejecución local con OpenCV 4.11.0. Las dimensiones se expresan como alto × ancho.
 

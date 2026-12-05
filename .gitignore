@@ -17,6 +17,7 @@ venv/
 !/data/samples/
 /data/samples/*
 !/data/samples/fruits.jpg
+!/data/samples/smarties.png
 !/data/samples/LICENSE.opencv
 
 # Arduino
