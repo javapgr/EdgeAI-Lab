@@ -34,3 +34,4 @@ Resultados de la ejecución local con OpenCV 4.11.0. Las dimensiones se expresan
 | Tarea | Resultado | Evidencia |
 | --- | --- | --- |
 | T03 | 480 × 512, 3 canales BGR, `uint8`. Píxeles BGR en `[0, 0]` (13, 62, 130), `[240, 256]` (43, 84, 129) y `[479, 511]` (17, 40, 55). | [Lectura](results/ho08_t03_lectura.png) |
+| T04 | Redimensionada a 224 × 224, recorte central de 240 × 256 y rotación de 30° que conserva 480 × 512. | [Transformaciones](results/ho08_t04_transformaciones.png) |
