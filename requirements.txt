@@ -1,0 +1,9 @@
+# Perfil local validado por componentes en Windows x64, Python 3.12.10.
+# Tkinter viene con la instalación de Python. Contrib proporciona OpenCV y Haar.
+tensorflow==2.22.0
+keras==3.16.0
+opencv-contrib-python==5.1.0.95
+numpy==2.4.6
+Pillow==13.0.0
+pandas==3.1.2
+matplotlib==3.11.2
