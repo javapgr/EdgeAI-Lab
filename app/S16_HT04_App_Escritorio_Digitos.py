@@ -249,10 +249,14 @@ class Aplicacion:
         self.original.configure(image="", text="Sin imagen")
         try:
             self.clasificar(leer_imagen(ruta))
-            guardar_resultado(RESULTADO, *self.resultado)
-            self.estado.set(f"Resultado guardado en {RESULTADO.relative_to(RAIZ)}")
         except (OSError, ValueError, RuntimeError, cv2.error) as error:
             self.estado.set(str(error))
+            return
+        try:
+            guardar_resultado(RESULTADO, *self.resultado)
+            self.estado.set(f"Resultado guardado en {RESULTADO.relative_to(RAIZ)}")
+        except (OSError, cv2.error) as error:
+            self.estado.set(f"Reconocimiento completado. No se pudo guardar automáticamente: {error}")
 
     def alternar_camara(self):
         if self.camara is not None:
@@ -265,11 +269,19 @@ class Aplicacion:
                 raise OSError("No se pudo abrir la cámara. Comprueba permisos y conexión.")
             self.limpiar_resultado()
             self.boton_camara.configure(text="Cerrar cámara")
-            self.estado.set("Encuadra un dígito y pulsa Reconocer captura.")
+            self.estado.set("Coloca el dígito dentro del recuadro verde y pulsa Reconocer captura.")
             self.actualizar_camara()
         except (OSError, cv2.error) as error:
             self.detener_camara()
             self.estado.set(str(error))
+
+    @staticmethod
+    def recuadro_captura(imagen):
+        alto, ancho = imagen.shape[:2]
+        if min(alto, ancho) < 5:
+            raise ValueError("El fotograma es demasiado pequeño para encuadrar un dígito.")
+        lado = max(5, int(min(alto, ancho) * 0.60))
+        return (ancho - lado) // 2, (alto - lado) // 2, lado
 
     def actualizar_camara(self):
         self.actualizacion = None
@@ -277,10 +289,13 @@ class Aplicacion:
             ok, self.fotograma = self.camara.read()
             if not ok or self.fotograma is None or self.fotograma.size == 0:
                 raise OSError("La cámara no devolvió una imagen.")
-            self.mostrar(self.original, self.fotograma)
+            x, y, lado = self.recuadro_captura(self.fotograma)
+            vista = self.fotograma.copy()
+            cv2.rectangle(vista, (x, y), (x + lado - 1, y + lado - 1), (0, 255, 0), 2)
+            self.mostrar(self.original, vista)
             self.boton_captura.state(["!disabled"])
             self.actualizacion = self.ventana.after(40, self.actualizar_camara)
-        except (OSError, cv2.error) as error:
+        except (OSError, ValueError, cv2.error) as error:
             self.detener_camara()
             self.estado.set(str(error))
 
@@ -290,7 +305,8 @@ class Aplicacion:
         fotograma = self.fotograma
         self.detener_camara()
         try:
-            self.clasificar(fotograma)
+            x, y, lado = self.recuadro_captura(fotograma)
+            self.clasificar(fotograma[y + 2:y + lado - 2, x + 2:x + lado - 2])
         except (ValueError, RuntimeError, cv2.error) as error:
             self.estado.set(str(error))
 

@@ -1,0 +1,30 @@
+{
+  "sha256": "f0729891b73cd293f2f6c0ad03e116f894f477e5dd15a828a351c50cb12d8845",
+  "header_payload_bytes": 41312,
+  "signal_order": [
+    "aX",
+    "aY",
+    "aZ",
+    "gX",
+    "gY",
+    "gZ"
+  ],
+  "window_shape": [
+    119,
+    6
+  ],
+  "normalization_range": [
+    0.48331838846206665,
+    0.9391071796417236
+  ],
+  "simulation_seed": 123,
+  "split_seed": 7,
+  "synthetic_test_correct": 180,
+  "synthetic_test_total": 180,
+  "sequence_correct": 6,
+  "led_matches": 6,
+  "led_threshold": 0.7,
+  "threshold_boundary_verified": true,
+  "threads": 1,
+  "scope": "software/synthetic"
+}

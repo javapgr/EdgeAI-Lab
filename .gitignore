@@ -36,3 +36,24 @@ Thumbs.db
 
 # Capturas y resultados personales de escritorio
 /results/desktop-local/
+
+# Reportes y pruebas internas
+/docs/qa/
+/results/qa/
+INVENTARIO_ACTUAL.md
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+
+# Fotografías y capturas locales con personas identificables
+/results/desktop-mnist/ho08_opencv/
+/results/personal/
+
+# Credenciales y claves locales
+/.aws/
+/.ssh/
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
