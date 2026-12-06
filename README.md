@@ -1,39 +1,143 @@
 # EdgeAI-Lab
 
-Proyecto académico de SENATI para la HT-04. Reúne prácticas de visión por computadora con OpenCV e inferencia en dispositivos con TensorFlow Lite y TinyML.
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-notebook-F9AB00?logo=googlecolab&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-visi%C3%B3n-5C3EE8?logo=opencv&logoColor=white)
+![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-int8-FF6F00?logo=tensorflow&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-Nano%2033%20BLE%20Sense-00979D?logo=arduino&logoColor=white)
 
-## Estructura
+Proyecto académico de SENATI, semana 16, HT-04. El objetivo es preparar imágenes y señales IMU, entrenar y comparar modelos en Colab y ejecutar inferencia en el dispositivo de destino. La aplicación de escritorio reconoce dígitos sin Internet. El sketch de Arduino lleva un modelo de gestos a TensorFlow Lite Micro.
 
-| Carpeta | Propósito |
+[Abrir el notebook validado en Google Colab](https://colab.research.google.com/github/javapgr/EdgeAI-Lab/blob/586b8db3e511e3695dc352e0094e6ab7c02e6e6f/notebooks/S16_HT04_Herramientas_IA.ipynb)
+
+## Stack y arquitectura
+
+| Entorno | Tecnologías y función |
 | --- | --- |
-| docs/ | Documentación técnica del proyecto. |
-| notebooks/ | Cuadernos de las prácticas para Google Colab. |
-| src/ho08_opencv/ | HO-08, procesamiento de imágenes con OpenCV. |
-| src/ho09_tensorflow_lite/ | HO-09, conversión, evaluación e inferencia de modelos TensorFlow Lite. |
-| src/ho10_tinyml/ | HO-10, reconocimiento de gestos y simulación TinyML. |
-| app/ | Aplicación local de reconocimiento de dígitos. |
-| arduino/ | Sketch de referencia para reconocimiento de gestos. |
-| data/ | Datos de entrada para las prácticas. |
-| models/ | Modelos exportados. |
-| results/ | Métricas, gráficos y evidencias de las ejecuciones. |
+| Colab | Python, OpenCV, NumPy, pandas y Matplotlib para procesamiento y evidencia. TensorFlow/Keras para entrenamiento y TensorFlow Lite para conversión e inferencia. |
+| Escritorio Windows | Python 3.11.9, Tkinter 8.6, OpenCV 5.1.0, Pillow 13.0.0, NumPy 2.4.6 y TensorFlow 2.22.0, verificados en el entorno local. |
+| Arduino | Nano 33 BLE Sense Rev1, core Arduino Mbed OS Nano 4.6.0, Arduino_LSM9DS1 1.1.1 y Chirale_TensorFLowLite 2.0.0. |
 
-Cada carpeta incluye un archivo .gitkeep para que Git pueda conservarla.
+```mermaid
+flowchart LR
+    Data["Imágenes, MNIST y señales IMU sintéticas"] --> Colab["Colab · HO-08, HO-09 y HO-10"]
+    Colab --> Results["Figuras, métricas y resumen"]
+    Colab --> Digits["mnist_int8.tflite"]
+    Digits --> Desktop["Escritorio · OpenCV, Tkinter y TFLite"]
+    Colab --> Gestures["gestos.tflite · model.h"]
+    Gestures --> Arduino["Arduino · TFLite Micro, LED y salida serie"]
+```
 
-## Muestras y resultados de HO-08
+| Ruta | Contenido |
+| --- | --- |
+| [notebooks/](notebooks/) | Notebook integrado de las tres operaciones y exportación ZIP en Colab. |
+| [app/](app/) | Aplicación de escritorio, guía de uso y pruebas. |
+| [arduino/](arduino/) | Sketch, modelo incorporado como arreglo C y reporte de compilación. |
+| [data/samples/](data/samples/) | Muestras versionadas de OpenCV 4.11.0 y copia de la licencia publicada por el repositorio de origen. |
+| [models/](models/) | Modelo Keras, cuatro variantes TFLite de MNIST y modelo TFLite de gestos. |
+| [results/](results/) | Evidencias de HO-08, exportación de Colab y pruebas de escritorio. |
+| [src/](src/) | Carpetas reservadas para módulos por operación. Las prácticas integradas se ejecutan en el notebook. |
 
-Las dos muestras se conservan en `data/samples/` sin cambios respecto a OpenCV 4.11.0.
+Los archivos locales de trabajo, incluidos AGENTS.md, TASKS.md y docs/HT-04.md, se mantienen fuera de Git.
 
-- `fruits.jpg` se usa en T03–T05. [Fotografía en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/fruits.jpg)
-- `smarties.png` se usa en T06. [Imagen en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/smarties.png)
+## Instalación y ejecución
 
-La etiqueta 4.11.0 publica la licencia Apache 2.0 en la raíz del repositorio. En `samples/data/` no se encontró un archivo de licencia o aviso específico para estas dos imágenes. La copia local conserva el [texto de licencia de la etiqueta 4.11.0](data/samples/LICENSE.opencv). [Licencia en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/LICENSE)
+### Google Colab
 
-Abre el [notebook de HO-08](notebooks/HO08_T03_lectura_imagenes.ipynb) y ejecuta las celdas en orden. Si las muestras no están en el directorio de trabajo, el notebook las descarga desde esa misma etiqueta, también en Colab.
+Abre el [notebook integrado](notebooks/S16_HT04_Herramientas_IA.ipynb), conecta un entorno Python y ejecuta las secciones en orden. El notebook usa Internet para las descargas de muestras y de MNIST si faltan. La última sección genera salidas_HT04.zip. Conserva las opciones de muestra y omite las entradas personales para reproducir el flujo sin cámara.
 
-Resultados de la ejecución local con OpenCV 4.11.0. Las dimensiones se expresan como alto × ancho.
+### Escritorio en Windows
 
-| Tarea | Resultado | Evidencia |
+Desde la raíz del repositorio, con Python 3.11.9 y Tkinter disponibles:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install tensorflow==2.22.0 opencv-python==5.1.0.95 numpy==2.4.6 Pillow==13.0.0
+.\.venv\Scripts\python.exe -m tkinter
+.\.venv\Scripts\python.exe app/S16_HT04_App_Escritorio_Digitos.py
+```
+
+La instalación inicial requiere conexión. Con las dependencias y el modelo disponibles, el reconocimiento se ejecuta localmente sin Internet. Para abrir una foto al iniciar:
+
+```powershell
+.\.venv\Scripts\python.exe app/S16_HT04_App_Escritorio_Digitos.py --modelo models/mnist_int8.tflite --imagen data/mi_digito.jpg
+```
+
+La app muestra el original, la entrada de 28 × 28, el dígito, la confianza y la latencia. Puede abrir una imagen o tomar un fotograma de la cámara. El modo archivo guarda la imagen anotada en results/desktop-local/resultado.jpg. La tecla **q** cierra la ventana. [Guía de escritorio](app/README.md)
+
+### Arduino CLI
+
+Desde la raíz del repositorio, con Arduino CLI disponible en PATH:
+
+```powershell
+arduino-cli core update-index
+arduino-cli core install arduino:mbed_nano@4.6.0
+arduino-cli lib install Arduino_LSM9DS1@1.1.1 Chirale_TensorFLowLite@2.0.0
+arduino-cli compile --fqbn arduino:mbed_nano:nano33ble arduino/S16_HT04_Gestos_TinyML
+```
+
+El sketch usa la IMU LSM9DS1 de la Rev1. Para la Rev2 queda pendiente adaptar y verificar el controlador de la IMU. [Guía del sketch y compilación](arduino/S16_HT04_Gestos_TinyML/README.md)
+
+## HO-08 · Visión por computadora
+
+El notebook lee las propiedades de la imagen, cambia espacios de color, redimensiona, recorta y rota. Aplica suavizado gaussiano, Otsu y Canny. El conteo usa saturación HSV, apertura, contornos y transformada de distancia. La segmentación de verde usa los límites HSV de la guía. La detección facial usa Haar Cascade y ofrece carga de foto y captura en el navegador.
+
+La exportación de Colab registró **14 objetos, 3 verdes y 1 rostro detectado**. El resumen exportado no identifica si se usó muestra, archivo o cámara. Las siguientes figuras se obtuvieron en las pruebas locales de HO-08 y se conservan como evidencia separada. [Resumen de Colab](results/resumen.txt)
+
+| Evidencia local | Resultado |
+| --- | --- |
+| [Lectura de fruits.jpg](results/ho08_t03_lectura.png) | 480 × 512 píxeles, 3 canales BGR, uint8. Píxel central (43, 84, 129). |
+| [Transformaciones](results/ho08_t04_transformaciones.png) | Redimensionado a 224 × 224, recorte central de 240 × 256 y rotación de 30°. |
+| [Filtros](results/ho08_t05_filtros.png) | Otsu seleccionó el umbral 81 y Canny encontró 4 801 píxeles de borde. |
+| [Conteo de objetos](results/ho08_t06_conteo_smarties.png) | 13 regiones tras la apertura y 14 piezas separadas. |
+| [Segmentación verde](results/ho08_t07_segmentacion_verde.png) | 3 piezas verdes y 5 362 píxeles de máscara. |
+| [Detección facial](results/ho08_t08_rostros_nasa.png) | 1 rostro en una fotografía pública de NASA. |
+
+![Máscara HSV y piezas verdes marcadas en la muestra de OpenCV](results/ho08_t07_segmentacion_verde.png)
+
+Fuentes de las muestras y de las evidencias faciales. [fruits.jpg en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/fruits.jpg) · [smarties.png en OpenCV 4.11.0](https://github.com/opencv/opencv/blob/4.11.0/samples/data/smarties.png) · [Licencia de OpenCV](data/samples/LICENSE.opencv) · [Fotografía de NASA distribuida por scikit-image](https://scikit-image.org/docs/0.22.x/api/skimage.data.html#skimage.data.astronaut)
+
+## HO-09 · MNIST y TensorFlow Lite
+
+Se entrenó una CNN en Keras y se exportaron cuatro variantes TFLite. El flujo de inferencia convierte el trazo en una entrada de 28 × 28, cuantiza a int8 y descuantiza la salida para obtener la confianza. El modelo int8 exportado es el mismo que usa la app.
+
+| Modelo | Tamaño (KiB) | Reducción (×) | Exactitud | Latencia (ms/imagen) |
+| --- | ---: | ---: | ---: | ---: |
+| Keras | 703,309 | 1,000 | 98,73 % | 76,252 |
+| TFLite float32 | 225,828 | 3,114 | 98,73 % | 0,054 |
+| TFLite rango dinámico | 63,539 | 11,069 | 98,72 % | 0,059 |
+| TFLite float16 | 116,359 | 6,044 | 98,73 % | 0,055 |
+| TFLite int8 completo | 63,375 | 11,098 | 98,73 % | 0,114 |
+
+La tabla transcribe la exportación real de Colab. La exactitud corresponde al conjunto de prueba de MNIST. El notebook mide Keras con 200 llamadas individuales a predict y TFLite con 1 000 inferencias individuales. Las rutas de llamada y las cantidades difieren, por lo que esas latencias describen esa ejecución y no permiten comparar ambos motores en igualdad de condiciones. [CSV de Colab](results/tabla_comparativa.csv) · [Modelo int8](models/mnist_int8.tflite)
+
+![Comparación de tamaño, exactitud y latencia de los modelos MNIST](results/grafico_comparativo.png)
+
+## HO-10 · Gestos TinyML
+
+El notebook genera 900 ventanas sintéticas con 119 muestras de seis ejes. Normaliza aceleración y giroscopio, entrena la red 714 → 50 → 15 → 3 y simula quieto, golpe y flexión. El LED se activa si la clase es golpe o flexión y la confianza alcanza 0,70.
+
+| Validación | Resultado | Alcance |
 | --- | --- | --- |
-| T03 | 480 × 512, 3 canales BGR, `uint8`. Píxeles BGR en `[0, 0]` (13, 62, 130), `[240, 256]` (43, 84, 129) y `[479, 511]` (17, 40, 55). | [Lectura](results/ho08_t03_lectura.png) |
-| T04 | Redimensionada a 224 × 224, recorte central de 240 × 256 y rotación de 30° que conserva 480 × 512. | [Transformaciones](results/ho08_t04_transformaciones.png) |
-| T05 | Umbral de Otsu de 81 y 4 801 píxeles de borde con Canny (50, 150). | [Filtros](results/ho08_t05_filtros.png) |
+| Modelo de gestos de Colab | 41 312 bytes (40,3 KiB) | El binario coincide byte por byte con el arreglo de model.h. |
+| Evaluación de Colab | 100,0 % de exactitud | Conjunto de prueba sintético. |
+| Secuencia simulada | 6 de 6 gestos | Simulación Python de la lógica de inferencia y LED. |
+| Compilación Arduino | 184 056 de 983 040 bytes de Flash (18 %) | Arduino CLI 1.5.1, FQBN arduino:mbed_nano:nano33ble. |
+| RAM reportada al compilar | 79 192 de 262 144 bytes (30 %) | Variables globales, con 182 952 bytes disponibles para variables locales. |
+
+El 3,9 % de Flash que figura en el resumen de Colab corresponde al peso del modelo frente a 1 MiB. La compilación incluye el firmware completo. El core emitió una advertencia sobre la fuente del reloj de baja frecuencia. [Modelo de gestos](models/gestos.tflite) · [Resumen de Colab](results/resumen.txt) · [Informe de Arduino](arduino/S16_HT04_Gestos_TinyML/README.md)
+
+## Pruebas realizadas y pendientes
+
+| Área | Verificación realizada | Pendiente o limitación |
+| --- | --- | --- |
+| Colab | Artefactos exportados, tabla y gráfico de MNIST y resumen de las tres operaciones. Se comprobó la carga local de Keras y TFLite. | La exportación no registra las versiones exactas del runtime de Colab. |
+| App de escritorio | Tkinter con opciones --modelo y --imagen, visualización, guardado, entradas inválidas y cámara simulada. Prueba local con CPU y un hilo: **92/100** dígitos manuscritos de MNIST, con 8 errores y mediana de inferencia de **0,0144 ms**. | **Probar la cámara física y una fotografía propia de un dígito.** La muestra de MNIST contiene dígitos escaneados. |
+| Detección de rostros | Detección sobre fotografía pública y pruebas simuladas de los flujos de carga y cámara. | **Probar una fotografía propia y la cámara real con permisos en Colab.** |
+| Arduino | Compilación y enlace sin placa. El binario incorpora el modelo real exportado desde Colab. | Prueba en placa del arranque, IMU, reserva de tensores, reconocimiento de gestos y LED. |
+
+[CSV de las 100 inferencias locales](results/desktop-mnist/inferencia.csv) · [Ejemplo correcto](results/desktop-mnist/mnist_test_000.png) · [Ejemplo incorrecto](results/desktop-mnist/mnist_test_009.png)
+
+![Ejemplo de error: el modelo predijo 8 para un 9 manuscrito de MNIST](results/desktop-mnist/mnist_test_009.png)
+
+Las fotos personales y el ZIP original se mantienen fuera del repositorio. Los ejemplos de escritorio derivados de MNIST conservan su licencia. [Fuente y licencia de MNIST](https://keras.io/api/datasets/mnist/)

@@ -1,0 +1,4 @@
+RESUMEN HT-04
+HO-08: 14 objetos, 3 verdes, 1 rostro(s) detectado(s)
+HO-09: Keras 703.3 KB -> int8 63.4 KB | exactitud 98.73% -> 98.73%
+HO-10: gestos int8 40.3 KB (3.9% Flash) | exactitud 100.0% | simulación 6/6
